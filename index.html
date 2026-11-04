@@ -362,7 +362,7 @@
             <h4>브랜드 문의 안내</h4>
             <p >공동구매 진행 방식과 수수료 구조는 카테고리별 표준에 맞춰 운영합니다.</p>
             <p >브랜드 조건 확인 후 카테고리와 결이 맞는 셀러를 저희가 선별해 제안드리며, 셀러 리스트 및 진행 사례는 제안 단계에서 공유됩니다.</p>
-            <p>운영 구조·수수료율·매칭 방식 등 컨설팅 성격의 자료 요청에는 회신드리 않는 점 양해 부탁드립니다.</p>
+            <p>운영 구조·수수료율·매칭 방식 등 컨설팅 성격의 자료 요청에는 회신드리지 않는 점 양해 부탁드립니다.</p>
           </div>
  
           <div class="group-title">제품 정보</div>
@@ -374,7 +374,7 @@
             </div>
             <div class="field">
               <label for="b_link">판매 페이지 링크 <span class="req">*</span></label>
-              <input id="b_link" name="판매 페이지" type="url" placeholder="자사몰 · 스마트스토어 등" data-req />
+              <input id="b_link" name="판매 페이지" type="text" inputmode="url" placeholder="자사몰 · 스마트스토어 등" data-req />
             </div>
           </div>
  
@@ -444,7 +444,7 @@
           <div class="form-row">
             <div class="field">
               <label for="s_link">채널 링크 <span class="req">*</span></label>
-              <input id="s_link" name="채널 링크" type="url" placeholder="인스타그램 · 유튜브 등" data-req />
+              <input id="s_link" name="채널 링크" type="text" inputmode="url" placeholder="인스타그램 · 유튜브 등" data-req />
             </div>
             <div class="field">
               <label for="s_size">팔로워 · 구독자 규모 <span class="req">*</span></label>
@@ -558,7 +558,10 @@ const orrrSuccess = document.querySelector('.orrr-success');
 if (orrrForm && orrrSuccess) {
   orrrForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+        orrrForm.querySelectorAll('input[inputmode="url"]').forEach(el => {
+      const v = el.value.trim();
+      if (v && !/^https?:\/\//i.test(v) && v.includes('.')) el.value = 'https://' + v;
+    });
     const submitBtn = orrrForm.querySelector('.btn-submit');
     const originalHTML = submitBtn.innerHTML;
     submitBtn.disabled = true;
@@ -627,6 +630,16 @@ if (orrrForm && orrrSuccess) {
   });
 
   setGroup(gBrand, false);
+    // 링크 입력란: https:// 자동 보정
+  function fixUrl(el) {
+    var v = el.value.trim();
+    if (v && !/^https?:\/\//i.test(v) && v.indexOf('.') > -1) {
+      el.value = 'https://' + v;
+    }
+  }
+  form.querySelectorAll('input[inputmode="url"]').forEach(function (el) {
+    el.addEventListener('blur', function () { fixUrl(el); });
+  });
   setGroup(gSeller, false);
   msg.placeholder = '문의 유형을 먼저 선택해주세요.';
 })();
