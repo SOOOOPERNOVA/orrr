@@ -569,3 +569,5 @@ footer .copy{font-family:var(--body);color:#A7A29B;font-size:.78rem;margin-top:3
     font-size:.7rem;
   }
 }
+/* 푸터 안내문 강조 */
+.foot-brand .info .foot-note{color:#E02424;font-weight:800;font-size:.92rem;margin-top:6px}
