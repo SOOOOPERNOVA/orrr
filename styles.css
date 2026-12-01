@@ -571,3 +571,19 @@ footer .copy{font-family:var(--body);color:#A7A29B;font-size:.78rem;margin-top:3
 }
 /* 푸터 안내문 강조 */
 .foot-brand .info .foot-note{color:#E02424;font-weight:800;font-size:.92rem;margin-top:6px}
+
+/* ── 폼 상단 안내 ───────────────────────────────────── */
+.orrr-form .form-notice{
+  background:var(--soft);border-radius:12px;
+  padding:16px 20px;margin:0 0 28px;
+  display:grid;gap:8px;word-break:keep-all;
+}
+.orrr-form .form-notice span{
+  position:relative;display:block;padding-left:16px;
+  font-size:.98rem;line-height:1.7;color:#1A1A1A;
+}
+.orrr-form .form-notice span::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+}
+.orrr-form .form-notice b{font-weight:700}
