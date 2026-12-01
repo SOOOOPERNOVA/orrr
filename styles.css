@@ -446,19 +446,27 @@ nav.scrolled{border-color:var(--line)}
 .orrr-form .notice h4{
   font-family:var(--disp);
   font-weight:700;
-  font-size:.8rem;
-  letter-spacing:.1em;
+  font-size:.95rem;
+  letter-spacing:.04em;
   text-transform:uppercase;
   color:var(--accent);
-  margin-bottom:12px;
+  margin-bottom:14px;
 }
 .orrr-form .notice p{
-  font-size:.88rem;
-  line-height:1.75;
-  color:var(--ink);
+  position:relative;
+  padding-left:16px;
+  font-size:.98rem;
+  line-height:1.7;
+  color:#1A1A1A;
   max-width:none;
   margin:0 0 8px;
+  word-break:keep-all;
 }
+.orrr-form .notice p::before{
+  content:"";position:absolute;left:0;top:.66em;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+}
+.orrr-form .notice b{font-weight:700}
 .orrr-form .notice p:last-child{margin-bottom:0}
 .orrr-form .notice .notice-strong{color:var(--ink);font-weight:600}
  
