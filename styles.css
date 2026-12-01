@@ -595,3 +595,6 @@ footer .copy{font-family:var(--body);color:#A7A29B;font-size:.78rem;margin-top:3
   width:6px;height:6px;border-radius:50%;background:var(--accent);
 }
 .orrr-form .form-notice b{font-weight:700}
+
+/* 문의 유형 선택 안내 강조 */
+.orrr-form .hint-row{font-size:.98rem;font-weight:600;color:#1A1A1A;word-break:keep-all}
