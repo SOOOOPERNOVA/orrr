@@ -598,3 +598,7 @@ footer .copy{font-family:var(--body);color:#A7A29B;font-size:.78rem;margin-top:3
 
 /* 문의 유형 선택 안내 강조 */
 .orrr-form .hint-row{font-size:.98rem;font-weight:600;color:var(--ink);word-break:keep-all}
+/* 입력 오류 표시 */
+.orrr-form input.is-error{border-color:#E02424;box-shadow:0 0 0 3px rgba(224,36,36,.12)}
+.orrr-form .field-err{font-size:.88rem;font-weight:600;color:#E02424;margin-top:-2px}
+.orrr-form .field-err[hidden]{display:none}
