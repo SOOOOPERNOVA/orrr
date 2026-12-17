@@ -376,7 +376,8 @@
             </div>
             <div class="field">
               <label for="b_link">판매 페이지 링크 <span class="req">*</span></label>
-              <input id="b_link" name="판매 페이지" type="text" inputmode="url" placeholder="자사몰 · 스마트스토어 등" data-req />
+              <input id="b_link" name="판매 페이지" type="text" inputmode="url" placeholder="https://" pattern="(https?://)?[\w\-]+(\.[\w\-]+)+(/\S*)?" aria-describedby="b_link_err" data-req />
+              <span class="field-err" id="b_link_err" role="alert" hidden>판매 페이지 주소(URL)를 붙여넣어 주세요.</span>
             </div>
           </div>
  
@@ -447,7 +448,8 @@
           <div class="form-row">
             <div class="field">
               <label for="s_link">채널 링크 <span class="req">*</span></label>
-              <input id="s_link" name="채널 링크" type="text" inputmode="url" placeholder="인스타그램 · 유튜브 등" data-req />
+              <input id="s_link" name="채널 링크" type="text" inputmode="url" placeholder="https://instagram.com/아이디" pattern="(https?://)?[\w\-]+(\.[\w\-]+)+(/\S*)?" aria-describedby="s_link_err" data-req />
+              <span class="field-err" id="s_link_err" role="alert" hidden>채널 주소(URL)를 붙여넣어 주세요.</span>
             </div>
             <div class="field">
               <label for="s_size">팔로워 · 구독자 규모 <span class="req">*</span></label>
@@ -639,8 +641,22 @@ if (orrrForm && orrrSuccess) {
       el.value = 'https://' + v;
     }
   }
+  // 링크 입력란: 주소 형식이 아니면(예: '인스타', '유튜브') 에러 표시
   form.querySelectorAll('input[inputmode="url"]').forEach(function (el) {
-    el.addEventListener('blur', function () { fixUrl(el); });
+    var err = document.getElementById(el.id + '_err');
+    function check() {
+      var bad = el.value.trim() !== '' && !el.checkValidity();
+      el.classList.toggle('is-error', bad);
+      if (err) err.hidden = !bad;
+    }
+    el.addEventListener('blur', function () { fixUrl(el); el.setCustomValidity(''); check(); });
+    el.addEventListener('input', function () {
+      el.setCustomValidity('');
+      if (el.classList.contains('is-error') && el.checkValidity()) check();
+    });
+    el.addEventListener('invalid', function () {
+      if (err) { el.setCustomValidity(err.textContent); el.classList.add('is-error'); err.hidden = false; }
+    });
   });
 
   // 수수료 입력란: 숫자·소수점·% 만 허용, 그 외 입력 시 에러 표시
